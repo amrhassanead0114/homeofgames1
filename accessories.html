@@ -34,7 +34,7 @@
 </head>
 <body>
 <header>
-    <a class="back-link" href="/">الرئيسية 🏠</a>
+    <a class="back-link" href="index.html">الرئيسية 🏠</a>
     <h1>hard</h1>
 </header>
 <div class="container"><div class="items" id="itemsContainer"></div></div>
@@ -51,7 +51,8 @@
 <script>
 let currentHdd = null;
 
-fetch('/accessories.json').then(r => r.json()).then(data => {
+// تم تعديل مسار قراءة الـ JSON ليعمل مباشرة وبدون سيرفر بايثون
+fetch('accessories.json').then(r => r.json()).then(data => {
     const cont = document.getElementById('itemsContainer');
     data.forEach(i => {
         const isHdd = i.name.includes("هارد") || i.name.toLowerCase().includes("hdd");
@@ -91,6 +92,7 @@ function goToData() {
         basePrice: priceNum 
     }));
     localStorage.removeItem('userCart');
+    // تم تعديل توجيه الرابط هنا لفتح ملف الداتا الـ Static
     window.location.href = "data.html";
 }
 

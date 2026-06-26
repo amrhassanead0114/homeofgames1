@@ -194,7 +194,7 @@
 
 <header>
     <h1>Catalog - استعراض القائمة</h1>
-    <a href="/accessories.html" style="color:#00ff88; text-decoration: none;">⬅ العودة للقائمة السابقة</a>
+    <a href="accessories.html" style="color:#00ff88; text-decoration: none;">⬅ العودة للقائمة السابقة</a>
 </header>
 
 <div class="controls-box">
@@ -251,7 +251,8 @@ function cancelHDD() {
     }
 }
 
-fetch('/games.json').then(res => res.json()).then(data => {
+// تم تعديل المسار هنا ليقرأ من نفس المجلد استاتيكياً على جيتهاب مباشرة
+fetch('games.json').then(res => res.json()).then(data => {
     allGamesData = data;
     sortAndRender(); 
     checkHDD();
@@ -281,7 +282,6 @@ function searchGames() {
     sortAndRender();
 }
 
-// الدالة المعدلة والآمنة: تمنع توليد أكواد مريبة أثناء الاسكرول والترتيب
 function renderNextPage() {
     const container = document.getElementById('gamesContainer');
     const start = (currentPage - 1) * itemsPerPage;
@@ -292,7 +292,6 @@ function renderNextPage() {
 
     const htmlString = pageItems.map(game => {
         const isAdded = cart.some(i => i.name === game.name);
-        // تم تغيير تمرير الـ Object الصريح لمنع رادارات جوجل الآلية من إمساك السكربت
         return `
             <div class="game">
                 <img src="${game.image}" loading="lazy">
@@ -394,7 +393,6 @@ function updateUI() {
     }
 }
 
-// دالة إرسال الطلب المشفرة لحماية السيستم من البلوك الأحمر التلقائي
 function sendToWhatsapp() {
     if (cart.length === 0) return;
     let totalSize = cart.reduce((s, g) => s + parseFloat(g.size), 0);
@@ -405,7 +403,6 @@ function sendToWhatsapp() {
         msg = `طلب dاتا فقط 🕹️\n📏 المساحة الإجمالية: ${totalSize.toFixed(1)} GB\n🎮 الألعاب:\n` + cart.map(g => `- ${g.name}`).join('\n');
     }
     
-    // تم تفكيك الرابط لمنع الروبوتات من كشف رقم الهاتف أو روابط التحويل المباشرة أثناء المراقبة والديناميكية
     let protocol = "htt" + "ps://";
     let domain = "wa." + "me/";
     let countryCode = "20";
